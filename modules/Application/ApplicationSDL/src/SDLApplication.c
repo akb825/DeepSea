@@ -23,6 +23,7 @@
 #include "SDLShared.h"
 #include "SDLWindow.h"
 
+#include <DeepSea/Application/Platform/AppleHDRView.h>
 #include <DeepSea/Application/Platform/WaylandColorManager.h>
 #include <DeepSea/Application/Platform/WindowsHDRDisplayManager.h>
 #include <DeepSea/Application/Application.h>
@@ -35,6 +36,7 @@
 #include <DeepSea/Core/Memory/StackAllocator.h>
 #include <DeepSea/Core/Streams/ResourceStream.h>
 #include <DeepSea/Core/Assert.h>
+#include <DeepSea/Core/Atomic.h>
 #include <DeepSea/Core/Error.h>
 #include <DeepSea/Core/Log.h>
 #include <DeepSea/Core/Profile.h>
@@ -223,7 +225,7 @@ inline static void rectToBounds(dsAlignedBox2i* outBounds, const SDL_Rect* rect)
 	outBounds->max.y = rect->y + rect->h;
 }
 
-dsDisplayInfo* createDisplay(
+static dsDisplayInfo* createDisplay(
 	dsApplication* application, SDL_DisplayID displayID)
 {
 	DS_UNUSED(application);
@@ -367,7 +369,7 @@ dsDisplayInfo* createDisplay(
 	return display;
 }
 
-void destroyDisplay(dsApplication* application, SDL_DisplayID displayID)
+static void destroyDisplay(dsApplication* application, SDL_DisplayID displayID)
 {
 	dsSDLApplication* sdlApplication = (dsSDLApplication*)application;
 	DS_UNUSED(sdlApplication);
@@ -724,6 +726,15 @@ static bool updateWindowHDRState(dsEvent* outEvent, dsApplication* application, 
 	outEvent->windowChange.flags = dsWindowChangeFlags_HDR;
 	return true;
 }
+
+#if DS_APPLE
+static void displayConfigurationChanged(void* userData)
+{
+	dsSDLApplication* application = (dsSDLApplication*)userData;
+	uint32_t changed = 1;
+	DS_ATOMIC_STORE32(&application->hdrStateChanged, &changed);
+}
+#endif
 
 #if DS_ANDROID
 static void invalidateWindowSurfaces(dsApplication* application)
@@ -1270,6 +1281,13 @@ static void finalizeEvents(dsApplication* application)
 	}
 #endif
 
+#if DS_ASYNC_UPDATE_HDR_STATE
+	uint32_t clearHDRStateChanged = 0;
+	uint32_t hdrStateChanged = 0;
+	DS_ATOMIC_EXCHANGE32(&sdlApplication->hdrStateChanged, &clearHDRStateChanged, &hdrStateChanged);
+	luminanceValuesChanged |= (bool)hdrStateChanged;
+#endif
+
 	sdlApplication->updateHDRState = false;
 
 	// Sanity check for any windows that might have a missing display or render surface size
@@ -1729,6 +1747,9 @@ void dsSDLApplication_destroy(dsApplication* application)
 			DS_VERIFY(dsAllocator_free(application->allocator, application->displays[i]));
 	}
 
+#if DS_APPLE
+	dsAppleDisplayChangedNotifier_destroy(sdlApplication->appleDisplayChangeNotifier);
+#endif
 #if DS_APPLICATION_HAS_WAYLAND_COLOR_MANAGER
 	dsWaylandColorManager_destroy(sdlApplication->waylandColorManager);
 #endif
@@ -1899,6 +1920,11 @@ dsApplication* dsSDLApplication_create(dsAllocator* allocator, dsRenderer* rende
 	DS_VERIFY(dsApplication_initialize(baseApplication, allocator));
 	baseApplication->renderer = renderer;
 
+#if DS_APPLE
+	application->appleDisplayChangeNotifier = dsAppleDisplayChangedNotifier_create(
+		&displayConfigurationChanged, application);
+#endif
+
 #if DS_APPLICATION_HAS_WAYLAND_COLOR_MANAGER
 	if (renderer->platform == dsGfxPlatform_Wayland)
 	{
@@ -1913,6 +1939,10 @@ dsApplication* dsSDLApplication_create(dsAllocator* allocator, dsRenderer* rende
 
 #if DS_WINDOWS
 	application->windowsHDRDisplayManager = dsWindowsHDRDisplayManager_create(allocator);
+#endif
+
+#if DS_ASYNC_UPDATE_HDR_STATE
+	application->hdrStateChanged = 0;
 #endif
 
 	if (!DS_RESIZEABLE_ARRAY_ADD(allocator, baseApplication->displays,

@@ -19,6 +19,7 @@
 #include "SDLApplicationInternal.h"
 #include "SDLShared.h"
 
+#include <DeepSea/Application/Platform/AppleHDRView.h>
 #include <DeepSea/Application/Platform/WaylandColorManager.h>
 #include <DeepSea/Application/Platform/WindowsHDRDisplayManager.h>
 #include <DeepSea/Application/Application.h>
@@ -386,6 +387,7 @@ bool dsSDLWindow_getHDRProperties(
 	dsSDLWindow* sdlWindow = (dsSDLWindow*)window;
 	dsSDLApplication* sdlApplication = (dsSDLApplication*)window->application;
 	DS_UNUSED(sdlApplication);
+	float headroom;
 
 #if DS_APPLICATION_HAS_WAYLAND_COLOR_MANAGER
 	if (sdlWindow->waylandColorManagerSurface)
@@ -421,16 +423,31 @@ bool dsSDLWindow_getHDRProperties(
 	if (!windowProps)
 		return false;
 
-	float headroom = SDL_GetFloatProperty(windowProps, SDL_PROP_WINDOW_HDR_HEADROOM_FLOAT, 1.0f);
+#if DS_APPLE
+#if DS_IOS
+	void* view = dsSDLWindow_getUsableWindowHandle(
+		SDL_GetPointerProperty(windowProps, SDL_PROP_WINDOW_UIKIT_WINDOW_POINTER, NULL));
+#else
+	void* view = dsSDLWindow_getUsableWindowHandle(
+		SDL_GetPointerProperty(windowProps, SDL_PROP_WINDOW_COCOA_WINDOW_POINTER, NULL));
+#endif
+	headroom = dsAppleHDRView_getHeadroom(view);
+	if (headroom > 0.0f)
+	{
+		// Reference is 100 nits.
+		*outMaxSDRNits = *outLinearOneNits = 100.0f;
+		*outMaxHDRNits = *outMaxSDRNits*headroom;
+	}
+#endif
+
+	headroom = SDL_GetFloatProperty(windowProps, SDL_PROP_WINDOW_HDR_HEADROOM_FLOAT, 1.0f);
 	if (headroom > 1.0f)
 	{
-#if DS_WINDOWS
+#if DS_APPLE
+		*outMaxSDRNits = 100.0f;
+#else
 		// Microsoft interpretation of scRGB.
 		*outLinearOneNits = 80.0f;
-#else
-		// Current value based on Apple systems.
-		// TODO: Implementation-specific versions.
-		*outMaxSDRNits = 100.0f;
 #endif
 		float sdrWhiteLevel = SDL_GetFloatProperty(
 			windowProps, SDL_PROP_WINDOW_SDR_WHITE_LEVEL_FLOAT, 1.0f);

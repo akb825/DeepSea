@@ -6,6 +6,8 @@ endif()
 
 if (APPLE)
 	set(extraPatterns src/*.m)
+else()
+	set(extraPatterns)
 endif()
 file(GLOB_RECURSE sources src/*.c src/*.h include/*.h ${extraPatterns})
 

@@ -36,8 +36,8 @@
 #import <AppKit/NSWindow.h>
 typedef NSView ViewType;
 #else
-#import <UIKit/UIView.h>
 #import <UIKit/UIScreen.h>
+#import <UIKit/UIView.h>
 #import <UIKit/UIWindow.h>
 typedef UIView ViewType;
 #endif

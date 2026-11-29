@@ -1,4 +1,9 @@
-file(GLOB_RECURSE sources src/*.c src/*.h include/*.h)
+if (APPLE)
+	set(extraPatterns src/*.m)
+else()
+	set(extraPatterns)
+endif()
+file(GLOB_RECURSE sources src/*.c src/*.h include/*.h ${extraPatterns})
 
 if (UNIX AND NOT APPLE)
 	find_package(Wayland QUIET)
@@ -42,6 +47,13 @@ endif()
 
 if (WIN32)
 	ds_target_link_libraries(deepsea_application PRIVATE dxgi.lib)
+endif()
+
+if (IOS)
+	ds_target_link_libraries(deepsea_application PRIVATE "-framework UIKit")
+elseif (APPLE)
+	ds_target_link_libraries(deepsea_application
+		PRIVATE "-framework AppKit" "-framework Foundation")
 endif()
 
 ds_install_library(TARGET deepsea_application MODULE Application DEPENDS Render)
