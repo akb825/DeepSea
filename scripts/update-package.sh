@@ -22,7 +22,14 @@ cd "$DIRECTORY"
 curl -L "$URL" -o "$FILE"
 
 if [ "${FILE: -4}" = ".zip" ]; then
-	unzip -q "$FILE"
+	if command -v unzip > /dev/null; then
+		unzip -q "$FILE"
+	elif command -v 7z > /dev/null; then
+		7z x "$FILE"
+	else
+		echo "No command available to unzip package."
+		exit 1
+	fi
 else
 	tar xzf "$FILE"
 fi
