@@ -148,7 +148,7 @@ def LinearGradientCreateStopsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateStopsVector(builder, data):
-    LinearGradientCreateStopsVector(builder, data)
+    return LinearGradientCreateStopsVector(builder, data)
 
 def LinearGradientEnd(builder):
     return builder.EndObject()

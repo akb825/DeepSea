@@ -108,7 +108,7 @@ def TransformNodeCreateChildrenVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChildrenVector(builder, data):
-    TransformNodeCreateChildrenVector(builder, data)
+    return TransformNodeCreateChildrenVector(builder, data)
 
 def TransformNodeAddItemLists(builder, itemLists):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(itemLists), 0)
@@ -126,7 +126,7 @@ def TransformNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    TransformNodeCreateItemListsVector(builder, data)
+    return TransformNodeCreateItemListsVector(builder, data)
 
 def TransformNodeEnd(builder):
     return builder.EndObject()

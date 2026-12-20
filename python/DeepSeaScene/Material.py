@@ -97,7 +97,7 @@ def MaterialCreateDataVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateDataVector(builder, data):
-    MaterialCreateDataVector(builder, data)
+    return MaterialCreateDataVector(builder, data)
 
 def MaterialEnd(builder):
     return builder.EndObject()

@@ -262,7 +262,7 @@ def SceneLightShadowsCreatePaddingRatiosVector(builder, data):
     return builder.EndVector()
 
 def CreatePaddingRatiosVector(builder, data):
-    SceneLightShadowsCreatePaddingRatiosVector(builder, data)
+    return SceneLightShadowsCreatePaddingRatiosVector(builder, data)
 
 def SceneLightShadowsAddMinPaddings(builder, minPaddings):
     builder.PrependUOffsetTRelativeSlot(10, flatbuffers.number_types.UOffsetTFlags.py_type(minPaddings), 0)
@@ -284,7 +284,7 @@ def SceneLightShadowsCreateMinPaddingsVector(builder, data):
     return builder.EndVector()
 
 def CreateMinPaddingsVector(builder, data):
-    SceneLightShadowsCreateMinPaddingsVector(builder, data)
+    return SceneLightShadowsCreateMinPaddingsVector(builder, data)
 
 def SceneLightShadowsAddMinDepthRanges(builder, minDepthRanges):
     builder.PrependUOffsetTRelativeSlot(11, flatbuffers.number_types.UOffsetTFlags.py_type(minDepthRanges), 0)
@@ -306,7 +306,7 @@ def SceneLightShadowsCreateMinDepthRangesVector(builder, data):
     return builder.EndVector()
 
 def CreateMinDepthRangesVector(builder, data):
-    SceneLightShadowsCreateMinDepthRangesVector(builder, data)
+    return SceneLightShadowsCreateMinDepthRangesVector(builder, data)
 
 def SceneLightShadowsAddFadeStartDistance(builder, fadeStartDistance):
     builder.PrependFloat32Slot(12, fadeStartDistance, 0.0)

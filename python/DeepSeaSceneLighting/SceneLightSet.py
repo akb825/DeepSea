@@ -103,7 +103,7 @@ def SceneLightSetCreateLightsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateLightsVector(builder, data):
-    SceneLightSetCreateLightsVector(builder, data)
+    return SceneLightSetCreateLightsVector(builder, data)
 
 def SceneLightSetAddMaxLights(builder, maxLights):
     builder.PrependUint32Slot(1, maxLights, 0)

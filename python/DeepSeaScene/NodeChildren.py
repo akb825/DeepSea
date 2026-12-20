@@ -84,7 +84,7 @@ def NodeChildrenCreateChildrenVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChildrenVector(builder, data):
-    NodeChildrenCreateChildrenVector(builder, data)
+    return NodeChildrenCreateChildrenVector(builder, data)
 
 def NodeChildrenEnd(builder):
     return builder.EndObject()

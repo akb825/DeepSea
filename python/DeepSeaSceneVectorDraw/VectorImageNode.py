@@ -122,7 +122,7 @@ def VectorImageNodeCreateEmbeddedResourcesVector(builder, data):
     return builder.EndVector()
 
 def CreateEmbeddedResourcesVector(builder, data):
-    VectorImageNodeCreateEmbeddedResourcesVector(builder, data)
+    return VectorImageNodeCreateEmbeddedResourcesVector(builder, data)
 
 def VectorImageNodeAddVectorImage(builder, vectorImage):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(vectorImage), 0)
@@ -158,7 +158,7 @@ def VectorImageNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    VectorImageNodeCreateItemListsVector(builder, data)
+    return VectorImageNodeCreateItemListsVector(builder, data)
 
 def VectorImageNodeEnd(builder):
     return builder.EndObject()

@@ -71,7 +71,7 @@ def SceneItemListsCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    SceneItemListsCreateItemListsVector(builder, data)
+    return SceneItemListsCreateItemListsVector(builder, data)
 
 def SceneItemListsEnd(builder):
     return builder.EndObject()

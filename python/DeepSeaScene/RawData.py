@@ -77,7 +77,7 @@ def RawDataCreateDataVector(builder, data):
     return builder.EndVector()
 
 def CreateDataVector(builder, data):
-    RawDataCreateDataVector(builder, data)
+    return RawDataCreateDataVector(builder, data)
 
 def RawDataEnd(builder):
     return builder.EndObject()

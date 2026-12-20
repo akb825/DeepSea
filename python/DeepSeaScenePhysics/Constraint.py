@@ -105,7 +105,7 @@ def ConstraintCreateConstraintVector(builder, data):
     return builder.EndVector()
 
 def CreateConstraintVector(builder, data):
-    ConstraintCreateConstraintVector(builder, data)
+    return ConstraintCreateConstraintVector(builder, data)
 
 def ConstraintAddFirstRigidBodyInstance(builder, firstRigidBodyInstance):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(firstRigidBodyInstance), 0)

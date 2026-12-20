@@ -256,7 +256,7 @@ def RigidBodyTemplateCreateShapesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateShapesVector(builder, data):
-    RigidBodyTemplateCreateShapesVector(builder, data)
+    return RigidBodyTemplateCreateShapesVector(builder, data)
 
 def RigidBodyTemplateEnd(builder):
     return builder.EndObject()

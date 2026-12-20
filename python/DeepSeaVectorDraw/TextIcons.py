@@ -84,7 +84,7 @@ def TextIconsCreateIconsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateIconsVector(builder, data):
-    TextIconsCreateIconsVector(builder, data)
+    return TextIconsCreateIconsVector(builder, data)
 
 def TextIconsEnd(builder):
     return builder.EndObject()

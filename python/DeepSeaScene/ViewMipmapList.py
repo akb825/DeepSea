@@ -79,7 +79,7 @@ def ViewMipmapListCreateTexturesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateTexturesVector(builder, data):
-    ViewMipmapListCreateTexturesVector(builder, data)
+    return ViewMipmapListCreateTexturesVector(builder, data)
 
 def ViewMipmapListEnd(builder):
     return builder.EndObject()

@@ -223,7 +223,7 @@ def MeshCreateVerticesVector(builder, data):
     return builder.EndVector()
 
 def CreateVerticesVector(builder, data):
-    MeshCreateVerticesVector(builder, data)
+    return MeshCreateVerticesVector(builder, data)
 
 def MeshAddIndices16(builder, indices16):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(indices16), 0)
@@ -245,7 +245,7 @@ def MeshCreateIndices16Vector(builder, data):
     return builder.EndVector()
 
 def CreateIndices16Vector(builder, data):
-    MeshCreateIndices16Vector(builder, data)
+    return MeshCreateIndices16Vector(builder, data)
 
 def MeshAddIndices32(builder, indices32):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(indices32), 0)
@@ -267,7 +267,7 @@ def MeshCreateIndices32Vector(builder, data):
     return builder.EndVector()
 
 def CreateIndices32Vector(builder, data):
-    MeshCreateIndices32Vector(builder, data)
+    return MeshCreateIndices32Vector(builder, data)
 
 def MeshAddTriangleCount(builder, triangleCount):
     builder.PrependUint32Slot(3, triangleCount, 0)
@@ -295,7 +295,7 @@ def MeshCreateTriangleMaterialsVector(builder, data):
     return builder.EndVector()
 
 def CreateTriangleMaterialsVector(builder, data):
-    MeshCreateTriangleMaterialsVector(builder, data)
+    return MeshCreateTriangleMaterialsVector(builder, data)
 
 def MeshAddMaterialIndices16(builder, materialIndices16):
     builder.PrependUOffsetTRelativeSlot(5, flatbuffers.number_types.UOffsetTFlags.py_type(materialIndices16), 0)
@@ -317,7 +317,7 @@ def MeshCreateMaterialIndices16Vector(builder, data):
     return builder.EndVector()
 
 def CreateMaterialIndices16Vector(builder, data):
-    MeshCreateMaterialIndices16Vector(builder, data)
+    return MeshCreateMaterialIndices16Vector(builder, data)
 
 def MeshAddMaterialIndices32(builder, materialIndices32):
     builder.PrependUOffsetTRelativeSlot(6, flatbuffers.number_types.UOffsetTFlags.py_type(materialIndices32), 0)
@@ -339,7 +339,7 @@ def MeshCreateMaterialIndices32Vector(builder, data):
     return builder.EndVector()
 
 def CreateMaterialIndices32Vector(builder, data):
-    MeshCreateMaterialIndices32Vector(builder, data)
+    return MeshCreateMaterialIndices32Vector(builder, data)
 
 def MeshAddCacheName(builder, cacheName):
     builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(cacheName), 0)

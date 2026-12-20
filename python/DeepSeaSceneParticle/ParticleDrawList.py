@@ -104,7 +104,7 @@ def ParticleDrawListCreateInstanceDataVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateInstanceDataVector(builder, data):
-    ParticleDrawListCreateInstanceDataVector(builder, data)
+    return ParticleDrawListCreateInstanceDataVector(builder, data)
 
 def ParticleDrawListAddCullLists(builder, cullLists):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(cullLists), 0)
@@ -122,7 +122,7 @@ def ParticleDrawListCreateCullListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateCullListsVector(builder, data):
-    ParticleDrawListCreateCullListsVector(builder, data)
+    return ParticleDrawListCreateCullListsVector(builder, data)
 
 def ParticleDrawListEnd(builder):
     return builder.EndObject()

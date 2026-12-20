@@ -148,7 +148,7 @@ def RadialGradientCreateGradientVector(builder, data):
     return builder.EndVector()
 
 def CreateGradientVector(builder, data):
-    RadialGradientCreateGradientVector(builder, data)
+    return RadialGradientCreateGradientVector(builder, data)
 
 def RadialGradientAddCenter(builder, center):
     builder.PrependStructSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(center), 0)

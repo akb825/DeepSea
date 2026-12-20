@@ -134,7 +134,7 @@ def LinearGradientCreateGradientVector(builder, data):
     return builder.EndVector()
 
 def CreateGradientVector(builder, data):
-    LinearGradientCreateGradientVector(builder, data)
+    return LinearGradientCreateGradientVector(builder, data)
 
 def LinearGradientAddStart(builder, start):
     builder.PrependStructSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(start), 0)

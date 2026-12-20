@@ -84,7 +84,7 @@ def ShaderModuleCreateModulesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateModulesVector(builder, data):
-    ShaderModuleCreateModulesVector(builder, data)
+    return ShaderModuleCreateModulesVector(builder, data)
 
 def ShaderModuleEnd(builder):
     return builder.EndObject()

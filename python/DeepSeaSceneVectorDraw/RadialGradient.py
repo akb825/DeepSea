@@ -174,7 +174,7 @@ def RadialGradientCreateStopsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateStopsVector(builder, data):
-    RadialGradientCreateStopsVector(builder, data)
+    return RadialGradientCreateStopsVector(builder, data)
 
 def RadialGradientEnd(builder):
     return builder.EndObject()

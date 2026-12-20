@@ -104,7 +104,7 @@ def HandoffNodeCreateChildrenVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChildrenVector(builder, data):
-    HandoffNodeCreateChildrenVector(builder, data)
+    return HandoffNodeCreateChildrenVector(builder, data)
 
 def HandoffNodeAddItemLists(builder, itemLists):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(itemLists), 0)
@@ -122,7 +122,7 @@ def HandoffNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    HandoffNodeCreateItemListsVector(builder, data)
+    return HandoffNodeCreateItemListsVector(builder, data)
 
 def HandoffNodeEnd(builder):
     return builder.EndObject()

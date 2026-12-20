@@ -79,7 +79,7 @@ def ParticleNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    ParticleNodeCreateItemListsVector(builder, data)
+    return ParticleNodeCreateItemListsVector(builder, data)
 
 def ParticleNodeEnd(builder):
     return builder.EndObject()

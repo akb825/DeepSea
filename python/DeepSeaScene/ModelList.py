@@ -122,7 +122,7 @@ def ModelListCreateInstanceDataVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateInstanceDataVector(builder, data):
-    ModelListCreateInstanceDataVector(builder, data)
+    return ModelListCreateInstanceDataVector(builder, data)
 
 def ModelListAddSortType(builder, sortType):
     builder.PrependUint8Slot(2, sortType, 0)
@@ -152,7 +152,7 @@ def ModelListCreateCullListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateCullListsVector(builder, data):
-    ModelListCreateCullListsVector(builder, data)
+    return ModelListCreateCullListsVector(builder, data)
 
 def ModelListEnd(builder):
     return builder.EndObject()

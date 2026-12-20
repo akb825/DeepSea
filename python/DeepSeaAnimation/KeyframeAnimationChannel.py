@@ -113,7 +113,7 @@ def KeyframeAnimationChannelCreateValuesVector(builder, data):
     return builder.EndVector()
 
 def CreateValuesVector(builder, data):
-    KeyframeAnimationChannelCreateValuesVector(builder, data)
+    return KeyframeAnimationChannelCreateValuesVector(builder, data)
 
 def KeyframeAnimationChannelEnd(builder):
     return builder.EndObject()

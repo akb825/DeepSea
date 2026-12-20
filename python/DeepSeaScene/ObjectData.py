@@ -90,7 +90,7 @@ def ObjectDataCreateDataVector(builder, data):
     return builder.EndVector()
 
 def CreateDataVector(builder, data):
-    ObjectDataCreateDataVector(builder, data)
+    return ObjectDataCreateDataVector(builder, data)
 
 def ObjectDataEnd(builder):
     return builder.EndObject()

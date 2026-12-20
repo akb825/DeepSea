@@ -86,7 +86,7 @@ def ViewFilterCreateViewsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateViewsVector(builder, data):
-    ViewFilterCreateViewsVector(builder, data)
+    return ViewFilterCreateViewsVector(builder, data)
 
 def ViewFilterAddInvert(builder, invert):
     builder.PrependBoolSlot(2, invert, 0)

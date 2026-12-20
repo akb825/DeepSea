@@ -150,7 +150,7 @@ def RenderSubpassCreateInputAttachmentsVector(builder, data):
     return builder.EndVector()
 
 def CreateInputAttachmentsVector(builder, data):
-    RenderSubpassCreateInputAttachmentsVector(builder, data)
+    return RenderSubpassCreateInputAttachmentsVector(builder, data)
 
 def RenderSubpassAddColorAttachments(builder, colorAttachments):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(colorAttachments), 0)
@@ -172,7 +172,7 @@ def RenderSubpassCreateColorAttachmentsVector(builder, data):
     return builder.EndVector()
 
 def CreateColorAttachmentsVector(builder, data):
-    RenderSubpassCreateColorAttachmentsVector(builder, data)
+    return RenderSubpassCreateColorAttachmentsVector(builder, data)
 
 def RenderSubpassAddDepthStencilAttachment(builder, depthStencilAttachment):
     builder.PrependStructSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(depthStencilAttachment), 0)
@@ -196,7 +196,7 @@ def RenderSubpassCreateDrawListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateDrawListsVector(builder, data):
-    RenderSubpassCreateDrawListsVector(builder, data)
+    return RenderSubpassCreateDrawListsVector(builder, data)
 
 def RenderSubpassEnd(builder):
     return builder.EndObject()

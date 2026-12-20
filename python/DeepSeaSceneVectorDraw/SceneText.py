@@ -101,7 +101,7 @@ def SceneTextCreateStylesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateStylesVector(builder, data):
-    SceneTextCreateStylesVector(builder, data)
+    return SceneTextCreateStylesVector(builder, data)
 
 def SceneTextEnd(builder):
     return builder.EndObject()

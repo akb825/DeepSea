@@ -133,7 +133,7 @@ def RenderPassCreateAttachmentsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateAttachmentsVector(builder, data):
-    RenderPassCreateAttachmentsVector(builder, data)
+    return RenderPassCreateAttachmentsVector(builder, data)
 
 def RenderPassAddSubpasses(builder, subpasses):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(subpasses), 0)
@@ -151,7 +151,7 @@ def RenderPassCreateSubpassesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateSubpassesVector(builder, data):
-    RenderPassCreateSubpassesVector(builder, data)
+    return RenderPassCreateSubpassesVector(builder, data)
 
 def RenderPassAddDependencies(builder, dependencies):
     builder.PrependUOffsetTRelativeSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(dependencies), 0)
@@ -173,7 +173,7 @@ def RenderPassCreateDependenciesVector(builder, data):
     return builder.EndVector()
 
 def CreateDependenciesVector(builder, data):
-    RenderPassCreateDependenciesVector(builder, data)
+    return RenderPassCreateDependenciesVector(builder, data)
 
 def RenderPassEnd(builder):
     return builder.EndObject()

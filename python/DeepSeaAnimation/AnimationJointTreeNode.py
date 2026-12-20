@@ -158,7 +158,7 @@ def AnimationJointTreeNodeCreateChildrenVector(builder, data):
     return builder.EndVector()
 
 def CreateChildrenVector(builder, data):
-    AnimationJointTreeNodeCreateChildrenVector(builder, data)
+    return AnimationJointTreeNodeCreateChildrenVector(builder, data)
 
 def AnimationJointTreeNodeEnd(builder):
     return builder.EndObject()

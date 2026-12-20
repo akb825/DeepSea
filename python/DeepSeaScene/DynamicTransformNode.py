@@ -142,7 +142,7 @@ def DynamicTransformNodeCreateChildrenVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChildrenVector(builder, data):
-    DynamicTransformNodeCreateChildrenVector(builder, data)
+    return DynamicTransformNodeCreateChildrenVector(builder, data)
 
 def DynamicTransformNodeAddItemLists(builder, itemLists):
     builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(itemLists), 0)
@@ -160,7 +160,7 @@ def DynamicTransformNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    DynamicTransformNodeCreateItemListsVector(builder, data)
+    return DynamicTransformNodeCreateItemListsVector(builder, data)
 
 def DynamicTransformNodeEnd(builder):
     return builder.EndObject()

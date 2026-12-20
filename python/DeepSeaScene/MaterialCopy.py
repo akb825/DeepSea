@@ -130,7 +130,7 @@ def MaterialCopyCreateAddDataVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateAddDataVector(builder, data):
-    MaterialCopyCreateAddDataVector(builder, data)
+    return MaterialCopyCreateAddDataVector(builder, data)
 
 def MaterialCopyAddRemoveData(builder, removeData):
     builder.PrependUOffsetTRelativeSlot(4, flatbuffers.number_types.UOffsetTFlags.py_type(removeData), 0)
@@ -148,7 +148,7 @@ def MaterialCopyCreateRemoveDataVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateRemoveDataVector(builder, data):
-    MaterialCopyCreateRemoveDataVector(builder, data)
+    return MaterialCopyCreateRemoveDataVector(builder, data)
 
 def MaterialCopyEnd(builder):
     return builder.EndObject()

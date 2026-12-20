@@ -81,7 +81,7 @@ def VertexFormatCreateAttributesVector(builder, data):
     return builder.EndVector()
 
 def CreateAttributesVector(builder, data):
-    VertexFormatCreateAttributesVector(builder, data)
+    return VertexFormatCreateAttributesVector(builder, data)
 
 def VertexFormatAddInstanced(builder, instanced):
     builder.PrependBoolSlot(1, instanced, 0)

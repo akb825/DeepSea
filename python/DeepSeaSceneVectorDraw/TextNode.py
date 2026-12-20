@@ -153,7 +153,7 @@ def TextNodeCreateEmbeddedResourcesVector(builder, data):
     return builder.EndVector()
 
 def CreateEmbeddedResourcesVector(builder, data):
-    TextNodeCreateEmbeddedResourcesVector(builder, data)
+    return TextNodeCreateEmbeddedResourcesVector(builder, data)
 
 def TextNodeAddText(builder, text):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(text), 0)
@@ -219,7 +219,7 @@ def TextNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    TextNodeCreateItemListsVector(builder, data)
+    return TextNodeCreateItemListsVector(builder, data)
 
 def TextNodeEnd(builder):
     return builder.EndObject()

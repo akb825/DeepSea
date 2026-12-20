@@ -71,7 +71,7 @@ def SceneShadowManagerCreateShadowsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateShadowsVector(builder, data):
-    SceneShadowManagerCreateShadowsVector(builder, data)
+    return SceneShadowManagerCreateShadowsVector(builder, data)
 
 def SceneShadowManagerEnd(builder):
     return builder.EndObject()

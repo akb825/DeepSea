@@ -135,7 +135,7 @@ def AnimationTreeNodeCreateChildrenVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChildrenVector(builder, data):
-    AnimationTreeNodeCreateChildrenVector(builder, data)
+    return AnimationTreeNodeCreateChildrenVector(builder, data)
 
 def AnimationTreeNodeEnd(builder):
     return builder.EndObject()

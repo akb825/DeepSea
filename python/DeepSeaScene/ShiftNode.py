@@ -108,7 +108,7 @@ def ShiftNodeCreateChildrenVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChildrenVector(builder, data):
-    ShiftNodeCreateChildrenVector(builder, data)
+    return ShiftNodeCreateChildrenVector(builder, data)
 
 def ShiftNodeAddItemLists(builder, itemLists):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(itemLists), 0)
@@ -126,7 +126,7 @@ def ShiftNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    ShiftNodeCreateItemListsVector(builder, data)
+    return ShiftNodeCreateItemListsVector(builder, data)
 
 def ShiftNodeEnd(builder):
     return builder.EndObject()

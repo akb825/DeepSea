@@ -71,7 +71,7 @@ def VectorResourcesCreateResourcesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateResourcesVector(builder, data):
-    VectorResourcesCreateResourcesVector(builder, data)
+    return VectorResourcesCreateResourcesVector(builder, data)
 
 def VectorResourcesEnd(builder):
     return builder.EndObject()

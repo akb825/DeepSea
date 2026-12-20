@@ -84,7 +84,7 @@ def MaterialDescCreateElementsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateElementsVector(builder, data):
-    MaterialDescCreateElementsVector(builder, data)
+    return MaterialDescCreateElementsVector(builder, data)
 
 def MaterialDescEnd(builder):
     return builder.EndObject()

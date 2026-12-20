@@ -91,7 +91,7 @@ def ConvexHullCreateVerticesVector(builder, data):
     return builder.EndVector()
 
 def CreateVerticesVector(builder, data):
-    ConvexHullCreateVerticesVector(builder, data)
+    return ConvexHullCreateVerticesVector(builder, data)
 
 def ConvexHullAddConvexRadius(builder, convexRadius):
     builder.PrependFloat32Slot(1, convexRadius, -1.0)

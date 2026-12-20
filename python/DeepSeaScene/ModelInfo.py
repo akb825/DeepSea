@@ -154,7 +154,7 @@ def ModelInfoCreateDrawRangesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateDrawRangesVector(builder, data):
-    ModelInfoCreateDrawRangesVector(builder, data)
+    return ModelInfoCreateDrawRangesVector(builder, data)
 
 def ModelInfoAddPrimitiveType(builder, primitiveType):
     builder.PrependUint8Slot(6, primitiveType, 0)

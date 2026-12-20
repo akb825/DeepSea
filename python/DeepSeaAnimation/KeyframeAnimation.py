@@ -71,7 +71,7 @@ def KeyframeAnimationCreateKeyframesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateKeyframesVector(builder, data):
-    KeyframeAnimationCreateKeyframesVector(builder, data)
+    return KeyframeAnimationCreateKeyframesVector(builder, data)
 
 def KeyframeAnimationEnd(builder):
     return builder.EndObject()

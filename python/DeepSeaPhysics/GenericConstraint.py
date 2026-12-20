@@ -199,7 +199,7 @@ def GenericConstraintCreateLimitsVector(builder, data):
     return builder.EndVector()
 
 def CreateLimitsVector(builder, data):
-    GenericConstraintCreateLimitsVector(builder, data)
+    return GenericConstraintCreateLimitsVector(builder, data)
 
 def GenericConstraintAddMotors(builder, motors):
     builder.PrependUOffsetTRelativeSlot(7, flatbuffers.number_types.UOffsetTFlags.py_type(motors), 0)
@@ -221,7 +221,7 @@ def GenericConstraintCreateMotorsVector(builder, data):
     return builder.EndVector()
 
 def CreateMotorsVector(builder, data):
-    GenericConstraintCreateMotorsVector(builder, data)
+    return GenericConstraintCreateMotorsVector(builder, data)
 
 def GenericConstraintAddCombineSwingTwistMotors(builder, combineSwingTwistMotors):
     builder.PrependBoolSlot(8, combineSwingTwistMotors, 0)

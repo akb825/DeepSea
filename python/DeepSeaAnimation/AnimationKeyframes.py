@@ -102,7 +102,7 @@ def AnimationKeyframesCreateKeyframeTimesVector(builder, data):
     return builder.EndVector()
 
 def CreateKeyframeTimesVector(builder, data):
-    AnimationKeyframesCreateKeyframeTimesVector(builder, data)
+    return AnimationKeyframesCreateKeyframeTimesVector(builder, data)
 
 def AnimationKeyframesAddChannels(builder, channels):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(channels), 0)
@@ -120,7 +120,7 @@ def AnimationKeyframesCreateChannelsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChannelsVector(builder, data):
-    AnimationKeyframesCreateChannelsVector(builder, data)
+    return AnimationKeyframesCreateChannelsVector(builder, data)
 
 def AnimationKeyframesEnd(builder):
     return builder.EndObject()

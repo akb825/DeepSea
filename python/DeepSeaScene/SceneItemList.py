@@ -103,7 +103,7 @@ def SceneItemListCreateDataVector(builder, data):
     return builder.EndVector()
 
 def CreateDataVector(builder, data):
-    SceneItemListCreateDataVector(builder, data)
+    return SceneItemListCreateDataVector(builder, data)
 
 def SceneItemListEnd(builder):
     return builder.EndObject()

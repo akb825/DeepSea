@@ -110,7 +110,7 @@ def ViewCreateSurfacesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateSurfacesVector(builder, data):
-    ViewCreateSurfacesVector(builder, data)
+    return ViewCreateSurfacesVector(builder, data)
 
 def ViewAddFramebuffers(builder, framebuffers):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(framebuffers), 0)
@@ -128,7 +128,7 @@ def ViewCreateFramebuffersVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateFramebuffersVector(builder, data):
-    ViewCreateFramebuffersVector(builder, data)
+    return ViewCreateFramebuffersVector(builder, data)
 
 def ViewAddScreenSize(builder, screenSize):
     builder.PrependFloat32Slot(2, screenSize, 0.0)

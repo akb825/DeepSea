@@ -78,7 +78,7 @@ def VectorMaterialSetCreateMaterialsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateMaterialsVector(builder, data):
-    VectorMaterialSetCreateMaterialsVector(builder, data)
+    return VectorMaterialSetCreateMaterialsVector(builder, data)
 
 def VectorMaterialSetAddSrgb(builder, srgb):
     builder.PrependBoolSlot(1, srgb, 0)

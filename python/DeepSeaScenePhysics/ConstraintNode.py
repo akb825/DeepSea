@@ -195,7 +195,7 @@ def ConstraintNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    ConstraintNodeCreateItemListsVector(builder, data)
+    return ConstraintNodeCreateItemListsVector(builder, data)
 
 def ConstraintNodeEnd(builder):
     return builder.EndObject()

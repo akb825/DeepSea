@@ -71,7 +71,7 @@ def FaceGroupCreateFacesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateFacesVector(builder, data):
-    FaceGroupCreateFacesVector(builder, data)
+    return FaceGroupCreateFacesVector(builder, data)
 
 def FaceGroupEnd(builder):
     return builder.EndObject()

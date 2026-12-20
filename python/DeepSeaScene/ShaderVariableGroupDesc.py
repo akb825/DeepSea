@@ -84,7 +84,7 @@ def ShaderVariableGroupDescCreateElementsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateElementsVector(builder, data):
-    ShaderVariableGroupDescCreateElementsVector(builder, data)
+    return ShaderVariableGroupDescCreateElementsVector(builder, data)
 
 def ShaderVariableGroupDescEnd(builder):
     return builder.EndObject()

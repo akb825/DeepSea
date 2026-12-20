@@ -104,7 +104,7 @@ def AnimationTransformNodeCreateChildrenVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChildrenVector(builder, data):
-    AnimationTransformNodeCreateChildrenVector(builder, data)
+    return AnimationTransformNodeCreateChildrenVector(builder, data)
 
 def AnimationTransformNodeAddItemLists(builder, itemLists):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(itemLists), 0)
@@ -122,7 +122,7 @@ def AnimationTransformNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    AnimationTransformNodeCreateItemListsVector(builder, data)
+    return AnimationTransformNodeCreateItemListsVector(builder, data)
 
 def AnimationTransformNodeEnd(builder):
     return builder.EndObject()

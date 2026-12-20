@@ -84,7 +84,7 @@ def ModelNodeRemapCreateMaterialRemapsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateMaterialRemapsVector(builder, data):
-    ModelNodeRemapCreateMaterialRemapsVector(builder, data)
+    return ModelNodeRemapCreateMaterialRemapsVector(builder, data)
 
 def ModelNodeRemapEnd(builder):
     return builder.EndObject()

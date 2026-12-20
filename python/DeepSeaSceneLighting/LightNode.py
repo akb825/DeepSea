@@ -121,7 +121,7 @@ def LightNodeCreateItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateItemListsVector(builder, data):
-    LightNodeCreateItemListsVector(builder, data)
+    return LightNodeCreateItemListsVector(builder, data)
 
 def LightNodeEnd(builder):
     return builder.EndObject()

@@ -166,7 +166,7 @@ def VectorShadersCreateModulesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateModulesVector(builder, data):
-    VectorShadersCreateModulesVector(builder, data)
+    return VectorShadersCreateModulesVector(builder, data)
 
 def VectorShadersAddExtraElements(builder, extraElements):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(extraElements), 0)
@@ -184,7 +184,7 @@ def VectorShadersCreateExtraElementsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateExtraElementsVector(builder, data):
-    VectorShadersCreateExtraElementsVector(builder, data)
+    return VectorShadersCreateExtraElementsVector(builder, data)
 
 def VectorShadersAddMaterialDesc(builder, materialDesc):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(materialDesc), 0)

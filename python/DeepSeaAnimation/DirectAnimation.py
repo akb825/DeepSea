@@ -71,7 +71,7 @@ def DirectAnimationCreateChannelsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChannelsVector(builder, data):
-    DirectAnimationCreateChannelsVector(builder, data)
+    return DirectAnimationCreateChannelsVector(builder, data)
 
 def DirectAnimationEnd(builder):
     return builder.EndObject()

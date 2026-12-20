@@ -88,7 +88,7 @@ def DiscardBoundsNodeCreateChildrenVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateChildrenVector(builder, data):
-    DiscardBoundsNodeCreateChildrenVector(builder, data)
+    return DiscardBoundsNodeCreateChildrenVector(builder, data)
 
 def DiscardBoundsNodeEnd(builder):
     return builder.EndObject()

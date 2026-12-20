@@ -133,7 +133,7 @@ def ModelNodeCreateEmbeddedResourcesVector(builder, data):
     return builder.EndVector()
 
 def CreateEmbeddedResourcesVector(builder, data):
-    ModelNodeCreateEmbeddedResourcesVector(builder, data)
+    return ModelNodeCreateEmbeddedResourcesVector(builder, data)
 
 def ModelNodeAddModels(builder, models):
     builder.PrependUOffsetTRelativeSlot(1, flatbuffers.number_types.UOffsetTFlags.py_type(models), 0)
@@ -151,7 +151,7 @@ def ModelNodeCreateModelsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateModelsVector(builder, data):
-    ModelNodeCreateModelsVector(builder, data)
+    return ModelNodeCreateModelsVector(builder, data)
 
 def ModelNodeAddExtraItemLists(builder, extraItemLists):
     builder.PrependUOffsetTRelativeSlot(2, flatbuffers.number_types.UOffsetTFlags.py_type(extraItemLists), 0)
@@ -169,7 +169,7 @@ def ModelNodeCreateExtraItemListsVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateExtraItemListsVector(builder, data):
-    ModelNodeCreateExtraItemListsVector(builder, data)
+    return ModelNodeCreateExtraItemListsVector(builder, data)
 
 def ModelNodeAddBounds(builder, bounds):
     builder.PrependStructSlot(3, flatbuffers.number_types.UOffsetTFlags.py_type(bounds), 0)

@@ -129,7 +129,7 @@ def VariableDataCreateDataVector(builder, data):
     return builder.EndVector()
 
 def CreateDataVector(builder, data):
-    VariableDataCreateDataVector(builder, data)
+    return VariableDataCreateDataVector(builder, data)
 
 def VariableDataEnd(builder):
     return builder.EndObject()

@@ -102,7 +102,7 @@ def VectorItemListCreateInstanceDataVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateInstanceDataVector(builder, data):
-    VectorItemListCreateInstanceDataVector(builder, data)
+    return VectorItemListCreateInstanceDataVector(builder, data)
 
 def VectorItemListAddMaxMaterialDescs(builder, maxMaterialDescs):
     builder.PrependInt32Slot(2, maxMaterialDescs, 0)

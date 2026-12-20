@@ -71,7 +71,7 @@ def SceneResourcesCreateResourcesVector(builder, data):
     return builder.CreateVectorOfTables(data)
 
 def CreateResourcesVector(builder, data):
-    SceneResourcesCreateResourcesVector(builder, data)
+    return SceneResourcesCreateResourcesVector(builder, data)
 
 def SceneResourcesEnd(builder):
     return builder.EndObject()
