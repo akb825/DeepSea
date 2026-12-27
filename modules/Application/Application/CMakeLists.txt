@@ -5,7 +5,7 @@ else()
 endif()
 file(GLOB_RECURSE sources src/*.c src/*.h include/*.h ${extraPatterns})
 
-if (UNIX AND NOT APPLE)
+if (UNIX AND NOT APPLE AND NOT ANDROID)
 	find_package(Wayland QUIET)
 	if (WAYLAND_FOUND)
 		if (WAYLAND_SCANNER_FOUND)
@@ -43,6 +43,10 @@ if (WAYLAND_FOUND AND WAYLAND_SCANNER_FOUND)
 else()
 	ds_target_compile_definitions(deepsea_application
 		PUBLIC DS_APPLICATION_HAS_WAYLAND_COLOR_MANAGER=0)
+endif()
+
+if (ANDROID)
+	ds_target_link_libraries(deepsea_application PRIVATE android)
 endif()
 
 if (WIN32)

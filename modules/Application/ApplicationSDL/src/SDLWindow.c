@@ -29,6 +29,7 @@
 #include <DeepSea/Core/Memory/Allocator.h>
 #include <DeepSea/Core/Memory/BufferAllocator.h>
 #include <DeepSea/Core/Assert.h>
+#include <DeepSea/Core/Atomic.h>
 #include <DeepSea/Core/Log.h>
 
 #include <DeepSea/Math/Core.h>
@@ -389,11 +390,22 @@ bool dsSDLWindow_getHDRProperties(
 	DS_UNUSED(sdlApplication);
 	float headroom;
 
+#if DS_ANDROID
+	if (sdlApplication->androidActivityHDR)
+	{
+		DS_ATOMIC_LOAD32(&sdlApplication->androidActivityHDRHeadroom, &headroom);
+		// Reference is 203 nits as with PQ encoding.
+		*outMaxSDRNits = *outLinearOneNits = 203.0f;
+		*outMaxHDRNits = *outMaxSDRNits*headroom;
+		return true;
+	}
+#endif
+
 #if DS_APPLICATION_HAS_WAYLAND_COLOR_MANAGER
 	if (sdlWindow->waylandColorManagerSurface)
 	{
 		if (!dsWaylandColorManagerSurface_getLumiances(
-			outMaxSDRNits, outMaxHDRNits, sdlWindow->waylandColorManagerSurface))
+				outMaxSDRNits, outMaxHDRNits, sdlWindow->waylandColorManagerSurface))
 		{
 			return false;
 		}

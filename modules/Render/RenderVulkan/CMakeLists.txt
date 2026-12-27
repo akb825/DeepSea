@@ -10,7 +10,7 @@ ds_add_library(deepsea_render_vulkan MODULE RenderVulkan FILES ${sources})
 ds_target_include_directories(deepsea_render_vulkan PRIVATE external src)
 ds_target_link_libraries(deepsea_render_vulkan PRIVATE MSL::Client)
 
-if (UNIX AND NOT APPLE)
+if (UNIX AND NOT APPLE AND NOT ANDROID)
 	find_package(X11 QUIET)
 	find_package(Wayland QUIET)
 endif()

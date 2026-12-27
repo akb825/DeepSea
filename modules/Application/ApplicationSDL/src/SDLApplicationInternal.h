@@ -21,12 +21,13 @@
 
 #include <SDL3/SDL.h>
 
-#if DS_APPLE
+#if DS_APPLE || DS_ANDROID
 #define DS_ASYNC_UPDATE_HDR_STATE 1
 #else
 #define DS_ASYNC_UPDATE_HDR_STATE 0
 #endif
 
+typedef struct dsAndroidActivityHDR dsAndroidActivityHDR;
 typedef struct dsAppleDisplayChangedNotifier dsAppleDisplayChangedNotifier;
 typedef struct dsWaylandColorManager dsWaylandColormanager;
 typedef struct dsWindowsHDRDisplayManager dsWindowsHDRDisplayManager;
@@ -37,6 +38,11 @@ typedef struct dsSDLApplication
 
 #if DS_APPLE
 	dsAppleDisplayChangedNotifier* appleDisplayChangeNotifier;
+#endif
+#if DS_ANDROID
+	dsAndroidActivityHDR* androidActivityHDR;
+	bool androidHDREnabled;
+	float androidActivityHDRHeadroom;
 #endif
 #if DS_APPLICATION_HAS_WAYLAND_COLOR_MANAGER
 	dsWaylandColormanager* waylandColorManager;

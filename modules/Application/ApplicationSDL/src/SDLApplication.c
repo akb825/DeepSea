@@ -24,6 +24,7 @@
 #include "SDLWindow.h"
 
 #include <DeepSea/Application/Platform/AppleHDRView.h>
+#include <DeepSea/Application/Platform/AndroidActivityHDR.h>
 #include <DeepSea/Application/Platform/WaylandColorManager.h>
 #include <DeepSea/Application/Platform/WindowsHDRDisplayManager.h>
 #include <DeepSea/Application/Application.h>
@@ -737,6 +738,14 @@ static void displayConfigurationChanged(void* userData)
 #endif
 
 #if DS_ANDROID
+static void activityHDRHeadroomChanged(void* userData, float headroom)
+{
+	dsSDLApplication* application = (dsSDLApplication*)userData;
+	DS_ATOMIC_STORE32(&application->androidActivityHDRHeadroom, &headroom);
+	uint32_t changed = 1;
+	DS_ATOMIC_STORE32(&application->hdrStateChanged, &changed);
+}
+
 static void invalidateWindowSurfaces(dsApplication* application)
 {
 	for (unsigned int i = 0; i < application->windowCount; ++i)
@@ -1288,6 +1297,10 @@ static void finalizeEvents(dsApplication* application)
 	luminanceValuesChanged |= (bool)hdrStateChanged;
 #endif
 
+#if DS_ANDROID
+	bool hasHDR = false;
+#endif
+
 	sdlApplication->updateHDRState = false;
 
 	// Sanity check for any windows that might have a missing display or render surface size
@@ -1325,6 +1338,14 @@ static void finalizeEvents(dsApplication* application)
 				break;
 		}
 
+#if DS_ANDROID
+		if (colorSpace != dsRenderColorSpace_NonLinearSRGB &&
+			colorSpace != dsRenderColorSpace_NonLinearSRGBConverting)
+		{
+			hasHDR = true;
+		}
+#endif
+
 		bool formatChanged = sdlWindow->curSurfaceSamples != samples ||
 			sdlWindow->curSurfaceColorFormat != colorFormat ||
 			sdlWindow->curSurfaceColorSpace != colorSpace ||
@@ -1354,6 +1375,14 @@ static void finalizeEvents(dsApplication* application)
 			dsApplication_dispatchEvent(application, &event);
 		}
 	}
+
+#if DS_ANDROID
+	if (sdlApplication->androidActivityHDR && sdlApplication->androidHDREnabled != hasHDR)
+	{
+		dsAndroidActivityHDR_setHDREnabled(sdlApplication->androidActivityHDR, hasHDR);
+		sdlApplication->androidHDREnabled = hasHDR;
+	}
+#endif
 
 	DS_PROFILE_SCOPE_END();
 
@@ -1421,8 +1450,6 @@ static void updateWindowFormat(dsApplication* application, uint64_t eventTime)
 		SDL_SetHintWithPriority(SDL_HINT_VIDEO_X11_WINDOW_VISUALID, visualId, SDL_HINT_OVERRIDE);
 	}
 #endif
-
-	// TODO: Change display mode based on color format.
 
 	// Re-create the windows with the new samples.
 	for (unsigned int i = 0; i < application->windowCount; ++i)
@@ -1750,6 +1777,9 @@ void dsSDLApplication_destroy(dsApplication* application)
 #if DS_APPLE
 	dsAppleDisplayChangedNotifier_destroy(sdlApplication->appleDisplayChangeNotifier);
 #endif
+#if DS_ANDROID
+	dsAndroidActivityHDR_destroy(sdlApplication->androidActivityHDR);
+#endif
 #if DS_APPLICATION_HAS_WAYLAND_COLOR_MANAGER
 	dsWaylandColorManager_destroy(sdlApplication->waylandColorManager);
 #endif
@@ -1923,6 +1953,21 @@ dsApplication* dsSDLApplication_create(dsAllocator* allocator, dsRenderer* rende
 #if DS_APPLE
 	application->appleDisplayChangeNotifier = dsAppleDisplayChangedNotifier_create(
 		&displayConfigurationChanged, application);
+#endif
+
+#if DS_ANDROID
+	application->androidActivityHDR = dsAndroidActivityHDR_create(allocator, SDL_GetAndroidJNIEnv(),
+		SDL_GetAndroidActivity(), &activityHDRHeadroomChanged, application);
+	application->androidHDREnabled = false;
+	if (application->androidActivityHDR)
+	{
+		// Disable HDR by default until enabled on a window.
+		dsAndroidActivityHDR_setHDREnabled(application->androidActivityHDR, false);
+		application->androidActivityHDRHeadroom = dsAndroidActivityHDR_getHeadroom(
+			application->androidActivityHDR);
+	}
+	else
+		application->androidActivityHDRHeadroom = 1.0f;
 #endif
 
 #if DS_APPLICATION_HAS_WAYLAND_COLOR_MANAGER

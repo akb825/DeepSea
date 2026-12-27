@@ -75,7 +75,7 @@ DS_SCENEVECTORDRAW_EXPORT const dsDynamicRenderStates* dsSceneVectorItemList_get
  * @param vectorList The vector item list.
  * @param renderStates The render states or NULL if no special render states are needed.
  */
-DS_SCENEVECTORDRAW_EXPORT void dsdsSceneVectorItemList_setRenderStates(
+DS_SCENEVECTORDRAW_EXPORT void dsSceneVectorItemList_setRenderStates(
 	dsSceneVectorItemList* vectorList, const dsDynamicRenderStates* renderStates);
 
 #ifdef __cplusplus
